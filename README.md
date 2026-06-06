@@ -66,11 +66,11 @@ In any empty or near-empty folder:
 starting a new project — call it foo, it's a small tool for X
 ```
 
-The skill auto-triggers on phrases like "new project", "scaffold project docs", "init docs", "set up documentation", "bootstrap a repo". You can also invoke the skill explicitly.
+The skill auto-triggers on phrases like "new project", "scaffold project docs", "init docs", "set up documentation", "bootstrap a repo". You can also invoke it explicitly with `/project-template`.
 
 ## Customize
 
-Templates live in [skills/project-doc-scaffold/assets/](skills/project-doc-scaffold/assets/). Edit them to change the defaults — every future scaffold uses the edited versions. The only auto-substituted placeholders are `{{PROJECT_NAME}}`, `{{ONE_LINE_DESCRIPTION}}`, and `{{DATE}}`. Anything else in `{{...}}` form (e.g. `{{INSTALL_COMMAND}}`) is left as a TODO for you to fill in per project.
+Templates live in [skills/project-template/assets/](skills/project-template/assets/). Edit them to change the defaults — every future scaffold uses the edited versions. The only auto-substituted placeholders are `{{PROJECT_NAME}}`, `{{ONE_LINE_DESCRIPTION}}`, and `{{DATE}}`. Anything else in `{{...}}` form (e.g. `{{INSTALL_COMMAND}}`) is left as a TODO for you to fill in per project.
 
 ## License
 

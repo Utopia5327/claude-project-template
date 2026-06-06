@@ -6,6 +6,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). This pl
 
 ## [Unreleased]
 
+## [0.1.1] — 2026-06-05
+
+### Changed
+
+- **Breaking:** renamed the internal skill from `project-doc-scaffold` to `project-template` so the slash command (`/project-template`) matches the plugin name shown in the UI. Auto-trigger behavior is unchanged. If you installed v0.1.0, hit "Update" in the plugin panel.
+
 ## [0.1.0] — 2026-06-05
 
 ### Added

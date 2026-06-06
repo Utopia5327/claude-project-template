@@ -1,9 +1,9 @@
 ---
-name: project-doc-scaffold
+name: project-template
 description: Scaffold a consistent documentation set (README, CLAUDE.md, SPEC, TASKS, ROADMAP, CHANGELOG, CONTRIBUTING, DECISIONS, .gitignore, LICENSE) at the start of a new project. Use this skill whenever the user is starting a new project, bootstrapping a repo, initializing project docs, setting up a project skeleton, or asks for any subset of these files — even casually ("let's spin up a new project", "I'm starting something new", "make me a fresh repo", "set up the docs"). Also trigger when the user is in an empty or nearly-empty directory and asks Claude to "get this set up" or similar. Don't wait for the user to name the files explicitly — proactively offer this skill whenever a fresh project is being kicked off, because consistent docs from day one is the whole point.
 ---
 
-# project-doc-scaffold
+# project-template
 
 ## What this does
 
