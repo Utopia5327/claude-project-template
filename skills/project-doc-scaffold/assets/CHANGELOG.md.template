@@ -1,0 +1,31 @@
+# Changelog
+
+All notable changes to {{PROJECT_NAME}} will be documented in this file.
+
+Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- Project scaffolded with standard docs ({{DATE}}).
+
+### Changed
+
+### Deprecated
+
+### Removed
+
+### Fixed
+
+### Security
+
+<!--
+Release template — copy into a new section when cutting a release:
+
+## [X.Y.Z] — YYYY-MM-DD
+
+### Added
+### Changed
+### Fixed
+-->

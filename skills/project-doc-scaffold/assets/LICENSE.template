@@ -1,0 +1,12 @@
+TODO: pick a license.
+
+Common choices:
+
+- MIT — permissive, simplest. Good default for most projects.
+- Apache-2.0 — permissive with explicit patent grant. Good for projects with corporate contributors.
+- GPL-3.0 — copyleft. Derivatives must also be GPL.
+- Proprietary / "All rights reserved" — leave this file with just a copyright notice if you don't want to grant any rights.
+
+Once chosen, replace this file with the full license text. https://choosealicense.com/ has a good picker.
+
+Copyright (c) {{DATE}} <COPYRIGHT HOLDER>

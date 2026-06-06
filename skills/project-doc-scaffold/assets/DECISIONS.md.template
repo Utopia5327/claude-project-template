@@ -1,0 +1,52 @@
+# Decisions — {{PROJECT_NAME}}
+
+An append-only log of architectural and design decisions. ADR-lite: enough context that future-you (or a new contributor) can understand *why* something is the way it is without having to reconstruct the conversation.
+
+When to add an entry: any time a non-obvious choice was made between viable alternatives. If the answer was obvious, skip it.
+
+When NOT to add an entry: implementation details, bug fixes, anything reversible without thought. Those belong in the commit message or [CHANGELOG.md](CHANGELOG.md).
+
+---
+
+## Template
+
+Copy this block for each new decision. Most recent at the top.
+
+```
+## DEC-NNN — Short title
+
+**Date:** YYYY-MM-DD
+**Status:** proposed | accepted | superseded by DEC-XXX
+
+### Context
+
+What's the situation? What forces are at play? What did we already try or rule out?
+
+### Decision
+
+What did we decide? Be specific.
+
+### Consequences
+
+What does this make easier? Harder? What did we give up? What do we have to live with now?
+```
+
+---
+
+## DEC-001 — Adopt the project-doc-scaffold structure
+
+**Date:** {{DATE}}
+**Status:** accepted
+
+### Context
+
+Starting a new project. Wanted consistent docs from day one so that scope, tasks, decisions, and history each have an obvious home, and so Claude has a stable set of operating rules to follow.
+
+### Decision
+
+Use the standard scaffold: README, CLAUDE.md, SPEC, TASKS, ROADMAP, CHANGELOG, CONTRIBUTING, DECISIONS, .gitignore, LICENSE.
+
+### Consequences
+
+- Every project starts with the same shape — lower context overhead each session.
+- Some files (CONTRIBUTING, LICENSE) may be overkill if this stays a personal project. Easy to delete if so.

@@ -1,0 +1,36 @@
+{
+  "name": "claude-project-template",
+  "version": "0.1.0",
+  "description": "Start every project the same clean way. Scaffolds a consistent documentation set (README, CLAUDE.md, SPEC, TASKS, ROADMAP, CHANGELOG, CONTRIBUTING, DECISIONS, .gitignore, LICENSE) and bakes opinionated operating rules into CLAUDE.md to keep Claude sessions tight, coherent, and token-efficient — /compact at boundaries, TASKS.md as durable state, scope-creep guardrails, no AI-flavored writing.",
+  "author": {
+    "name": "Manas Bhatia",
+    "email": "manasbhatia.design@gmail.com",
+    "url": "https://github.com/Utopia5327"
+  },
+  "homepage": "https://github.com/Utopia5327/claude-project-template#readme",
+  "repository": "https://github.com/Utopia5327/claude-project-template",
+  "license": "MIT",
+  "keywords": [
+    "claude",
+    "claude-code",
+    "claude-md",
+    "project-template",
+    "project-starter",
+    "starter-kit",
+    "documentation",
+    "scaffold",
+    "templates",
+    "tasks",
+    "changelog",
+    "markdown",
+    "adr",
+    "decisions",
+    "spec",
+    "roadmap",
+    "readme",
+    "contributing",
+    "token-efficiency",
+    "session-discipline",
+    "vibecoding"
+  ]
+}

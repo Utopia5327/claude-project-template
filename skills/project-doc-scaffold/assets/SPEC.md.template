@@ -1,0 +1,58 @@
+# SPEC — {{PROJECT_NAME}}
+
+_Last updated: {{DATE}}_
+
+## One-line description
+
+{{ONE_LINE_DESCRIPTION}}
+
+## Problem
+
+What problem does this project solve? Who has it? What do they do today instead?
+
+<!-- 2-4 sentences. Resist the urge to jump to the solution. -->
+
+## Goals
+
+What this project *will* do, in priority order.
+
+- [ ] Goal 1
+- [ ] Goal 2
+- [ ] Goal 3
+
+## Non-goals
+
+What this project explicitly *will not* do. This is at least as important as the goals — it's how we say no to scope creep later.
+
+- Non-goal 1
+- Non-goal 2
+
+## Scope
+
+The boundaries of v1. What's in, what's out.
+
+**In scope:**
+
+- ...
+
+**Out of scope (for now):**
+
+- ...
+
+## Constraints
+
+Hard limits — tech, time, budget, dependencies, compliance.
+
+- ...
+
+## Success criteria
+
+How we'll know this worked. Concrete, observable, not aspirational.
+
+- ...
+
+## Open questions
+
+Things we don't know yet that we need to answer before we can finish.
+
+- ...

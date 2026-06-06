@@ -1,0 +1,34 @@
+# ROADMAP — {{PROJECT_NAME}}
+
+High-level milestones. Rough timing, not a Gantt chart. Day-to-day work lives in [TASKS.md](TASKS.md); release history lives in [CHANGELOG.md](CHANGELOG.md).
+
+## Phase 0 — Scaffolding _(current)_
+
+Get the docs and skeleton in place so future work has somewhere to land.
+
+- Project structure
+- SPEC.md drafted
+- Initial TASKS.md populated
+
+## Phase 1 — MVP
+
+Smallest thing that delivers the core value in [SPEC.md](SPEC.md).
+
+- ...
+
+## Phase 2 — Polish & feedback
+
+Once it works, make it usable by people other than the author.
+
+- ...
+
+## Phase 3 — Beyond
+
+Speculative. Things we'd love to have but won't commit to yet.
+
+- ...
+
+## Notes
+
+- Adjust phase boundaries when reality shifts; this file should reflect what we actually believe today, not what we hoped for last month.
+- Each phase entry should be re-readable a month later without needing context from a chat session.

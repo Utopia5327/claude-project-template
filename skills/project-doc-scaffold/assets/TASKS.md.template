@@ -1,0 +1,33 @@
+# TASKS — {{PROJECT_NAME}}
+
+The living task board. Claude updates this continuously — moving items between sections as work happens. This is durable state across sessions; if it's not written here, assume Claude doesn't remember it.
+
+## Now
+
+What's actively being worked on. Keep this short — 1-3 items.
+
+- [ ] ...
+
+## Next
+
+Queued up for the immediate next session or two.
+
+- [ ] ...
+
+## Later
+
+Ideas, deferred items, out-of-scope notes that came up while doing other work. Things go here instead of being done inline.
+
+- [ ] ...
+
+## Blocked
+
+Items waiting on a decision, external dependency, or someone else. Include what's blocking and what would unblock it.
+
+- [ ] ...
+
+## Done
+
+Most recent first. Trim entries older than a few weeks — CHANGELOG.md is the long-term record.
+
+- [x] {{DATE}} — Project scaffolded.

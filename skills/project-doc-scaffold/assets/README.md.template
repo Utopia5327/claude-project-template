@@ -1,0 +1,30 @@
+# {{PROJECT_NAME}}
+
+{{ONE_LINE_DESCRIPTION}}
+
+**Status:** early / pre-release — expect breaking changes.
+
+## Install
+
+```
+{{INSTALL_COMMAND}}
+```
+
+## Usage
+
+```
+{{USAGE_EXAMPLE}}
+```
+
+## Project docs
+
+- [SPEC.md](SPEC.md) — what this project is and is not.
+- [ROADMAP.md](ROADMAP.md) — milestones.
+- [TASKS.md](TASKS.md) — current task board.
+- [CHANGELOG.md](CHANGELOG.md) — release history.
+- [CONTRIBUTING.md](CONTRIBUTING.md) — how to contribute.
+- [DECISIONS.md](DECISIONS.md) — architectural decisions.
+
+## License
+
+See [LICENSE](LICENSE).

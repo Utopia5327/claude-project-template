@@ -1,0 +1,60 @@
+# Contributing to {{PROJECT_NAME}}
+
+Thanks for the interest. This doc covers how to get changes in.
+
+## Before you start
+
+1. Read [SPEC.md](SPEC.md) to understand scope. Out-of-scope features won't be merged even if they work.
+2. Check [TASKS.md](TASKS.md) — there may already be a task for what you're thinking about.
+3. For non-trivial changes, open an issue first to discuss the approach.
+
+## Setup
+
+```
+{{SETUP_COMMAND}}
+```
+
+## Branching
+
+- `main` is always shippable.
+- Feature branches: `feat/<short-description>`
+- Fix branches: `fix/<short-description>`
+- Don't commit directly to `main`.
+
+## Commits
+
+- Imperative mood: "Add X", not "Added X" or "Adds X".
+- Subject line ≤ 72 characters.
+- Body explains **why**, not what. The diff shows what.
+- One logical change per commit. If a fix turned into a refactor, split them.
+
+Example:
+
+```
+Add retry logic to fetch helper
+
+Upstream API has been flaky during peak hours; three transient
+500s in the last week caused user-visible failures. Retry with
+exponential backoff up to 3 attempts before surfacing the error.
+```
+
+## Pull requests
+
+Before opening a PR:
+
+- [ ] Tests pass locally.
+- [ ] [CHANGELOG.md](CHANGELOG.md) Unreleased section updated.
+- [ ] [TASKS.md](TASKS.md) updated if this completes or moves a task.
+- [ ] [DECISIONS.md](DECISIONS.md) updated if you made a non-obvious choice.
+- [ ] README/SPEC updated if behavior changed.
+
+PR description should answer: what changed, why, and what would break if this were reverted.
+
+## Code style
+
+- Match what's already there. If the file uses tabs, use tabs.
+- Don't reformat unrelated code in the same PR — it makes review harder.
+
+## Questions
+
+Open an issue or ping {{MAINTAINER}}.

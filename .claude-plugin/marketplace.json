@@ -1,0 +1,27 @@
+{
+  "name": "claude-project-template",
+  "owner": {
+    "name": "Manas Bhatia",
+    "email": "manasbhatia.design@gmail.com"
+  },
+  "metadata": {
+    "description": "A Claude Code plugin that scaffolds a consistent documentation set at the start of every new project — README, CLAUDE.md (with opinionated operating rules), SPEC, TASKS, ROADMAP, CHANGELOG, CONTRIBUTING, DECISIONS, .gitignore, LICENSE — so every project has the same shape and Claude follows the same rules across all of them."
+  },
+  "plugins": [
+    {
+      "name": "claude-project-template",
+      "source": "./",
+      "description": "Auto-fires when you start a new project. Asks for a name, one-line description, and .gitignore flavor; writes 10 standard docs to the project root. CLAUDE.md ships opinionated defaults: /compact at boundaries, TASKS.md as durable state, run tests before commits, ask before scope expansion, no AI-flavored writing.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Manas Bhatia",
+        "email": "manasbhatia.design@gmail.com"
+      },
+      "homepage": "https://github.com/Utopia5327/claude-project-template#readme",
+      "repository": "https://github.com/Utopia5327/claude-project-template",
+      "license": "MIT",
+      "keywords": ["claude", "claude-code", "project-template", "starter", "documentation", "claude-md", "productivity", "vibecoding"],
+      "category": "productivity"
+    }
+  ]
+}
