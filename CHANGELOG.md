@@ -6,6 +6,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). This pl
 
 ## [Unreleased]
 
+## [0.2.1] — 2026-06-05
+
+### Fixed
+
+- **Corrected the compaction rule in `CLAUDE.md.template`.** v0.2.0 said to run `/compact` when switching to an unrelated subproblem. That is the more expensive option: compaction re-reads the whole conversation it summarizes, while `/clear` costs nothing. The rule now directs `/clear` for unrelated work and reserves `/compact` for when the next task actually needs the history.
+
+### Added
+
+- **Compact instructions section** — a documented CLAUDE.md feature that steers what compaction preserves. Default keeps decisions, reasoning, task state, and open questions; drops file contents and tool output that are recoverable from disk.
+
 ## [0.2.0] — 2026-06-05
 
 ### Changed

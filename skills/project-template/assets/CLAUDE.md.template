@@ -42,9 +42,13 @@ Human-driven here. Don't run `git commit`, `git push`, or open PRs — the team 
 ## Working style
 
 - Ask before doing anything outside the stated task. Log out-of-scope ideas in TASKS.md under Later rather than doing them inline.
-- Run `/compact` after a feature lands or when switching to an unrelated subproblem.
+- Switching to unrelated work? `/clear` — it's free. Use `/compact` only when the next task genuinely needs this conversation's history, since compacting re-reads everything it summarizes.
 - Skip preamble, tool-call narration, and closing summaries. Match response length to the question.
 - Avoid "Certainly!", "Great question!", "Let me…" as preamble, and emoji in code, docs, and commits.
+
+## Compact instructions
+
+When compacting, keep decisions and their reasoning, the current task state, and unresolved questions. Drop file contents already written to disk and tool output already acted on — those are recoverable by reading the files.
 
 ## Gotchas
 
