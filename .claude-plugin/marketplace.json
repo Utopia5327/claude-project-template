@@ -12,7 +12,7 @@
       "name": "claude-project-template",
       "source": "./",
       "description": "Auto-fires when you start a new project. Asks for a name, one-line description, and .gitignore flavor; writes 10 standard docs to the project root. CLAUDE.md ships opinionated defaults: /compact at boundaries, TASKS.md as durable state, run tests before commits, ask before scope expansion, no AI-flavored writing.",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "author": {
         "name": "Manas Bhatia",
         "email": "manasbhatia.design@gmail.com"

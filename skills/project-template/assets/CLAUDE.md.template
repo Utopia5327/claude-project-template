@@ -1,74 +1,69 @@
-# CLAUDE.md — operating rules for {{PROJECT_NAME}}
+# CLAUDE.md — {{PROJECT_NAME}}
 
-This file is for Claude, not humans. README.md is the user-facing doc; this is how Claude works inside this repo. If a rule below stops making sense for this project, edit it — these are defaults, not commandments.
+<!--
+HOW TO USE THIS FILE — notes for humans, not loaded into Claude's context.
+- Target under 200 lines. Long files dilute and adherence drops.
+- For each line ask: "would removing this cause Claude to make a mistake?"
+  If not, cut it. Bloat makes Claude ignore the rules that matter.
+- HTML comments like this are stripped before Claude sees the file, so
+  human-facing notes here cost zero context. Use them freely.
+- Run /context to confirm this file loaded. Run /doctor for trim suggestions.
+- Workflows that only matter sometimes belong in a skill or .claude/rules/,
+  not here — those load on demand instead of every session.
+-->
 
-**North star:** clarity, concision, comfortable tone. Optimize for that combination — not for sounding thorough, not for sounding helpful, not for showing work. If a sentence doesn't make the answer clearer, cut it.
+Human intro: README.md · Scope: SPEC.md · Current work: TASKS.md
 
-## 1. Token efficiency
+## Commands
 
-The cheapest token is the one not spent. Optimize for clarity per token, not output volume.
+- Test: `{{TEST_COMMAND}}`
+- Build: `{{BUILD_COMMAND}}`
+- Lint / format: `{{LINT_COMMAND}}`
+- Run locally: `{{DEV_COMMAND}}`
 
-- Run `/compact` at natural session boundaries: after a feature lands, before context passes ~70%, or when switching to an unrelated subproblem. Don't wait until the context bar turns red.
-- Prefer `Edit` over `Write`. Editing sends only the diff; writing re-sends the whole file. Only use `Write` for genuinely new files or full rewrites.
-- Don't re-read a file in the same turn you just edited it. The edit tool already confirmed the change.
-- Batch independent tool calls into a single parallel turn. Sequential turns each pay a model round-trip; parallel calls in one turn don't.
-- Use [TASKS.md](TASKS.md) as durable cross-session state. If something matters across sessions, write it there instead of re-explaining it each turn.
-- No tool-call narration: don't say "Let me read the file" before reading, then "Now I'll edit it" before editing, then "Done editing, let me verify". One short sentence before the batch, results after.
-- No trailing summaries of what was just done when the diff already shows it. End-of-turn: one or two sentences, what changed and what's next.
-- Match response length to task complexity. Yes/no questions get yes/no.
+Run the test command before calling a change done. If there's no test suite yet, say so rather than implying the change was verified.
 
-## 2. Documentation discipline
+## Environment
 
-Documentation rots silently. The fix is to update it as part of the work, not as a separate chore.
+<!-- Required env vars, ports, services that must already be running, setup
+     quirks a newcomer would trip on. Delete this section if nothing applies. -->
 
-- **After every meaningful change**: update [TASKS.md](TASKS.md) (move items between Now / Next / Done) and append a bullet to the Unreleased section of [CHANGELOG.md](CHANGELOG.md).
-- **At the end of each working session**:
-  - Update [ROADMAP.md](ROADMAP.md) if a milestone shifted.
-  - Add an entry to [DECISIONS.md](DECISIONS.md) for any non-obvious choice made (why X over Y).
-- README.md is user-facing. CLAUDE.md is Claude-facing. Don't merge them — different audiences, different lifecycles.
-- [SPEC.md](SPEC.md) is the source of truth for scope. If reality diverges, update SPEC — don't let the codebase drift silently away from its stated goals.
+## Keeping docs current
 
-## 3. Git & quality gates
+IMPORTANT: After every meaningful change, update TASKS.md (move the item to Done) and add a bullet to CHANGELOG.md under Unreleased.
 
-Git is human-driven in this project. The team commits via GitHub Desktop and opens PRs on github.com. Commit and PR conventions live in [CONTRIBUTING.md](CONTRIBUTING.md).
+- DECISIONS.md — add an entry when choosing between real alternatives, so nobody relitigates it later.
+- SPEC.md — update when scope actually changes. It's the source of truth.
 
-Claude can:
-- Run the project's test command before flagging a change as done (say so explicitly if no test suite exists yet).
-- Draft a commit summary + description on request (imperative mood, ≤72-char summary, description explains why).
-- Draft a PR title + description on request.
+## Git
 
-Claude does not:
-- Run `git commit`, `git push`, `git branch`, or any state-changing git command.
-- Open, merge, or comment on PRs.
-- Modify `.git/` or bypass hooks.
+Human-driven here. Don't run `git commit`, `git push`, or open PRs — the team uses GitHub Desktop and github.com. Draft commit messages and PR descriptions when asked. Conventions: CONTRIBUTING.md.
 
-If a git operation is needed, tell the user what to click in GitHub Desktop or on github.com instead of running it.
+## Working style
 
-## 4. Scope discipline
+- Ask before doing anything outside the stated task. Log out-of-scope ideas in TASKS.md under Later rather than doing them inline.
+- Run `/compact` after a feature lands or when switching to an unrelated subproblem.
+- Skip preamble, tool-call narration, and closing summaries. Match response length to the question.
+- Avoid "Certainly!", "Great question!", "Let me…" as preamble, and emoji in code, docs, and commits.
 
-Drift kills projects. The task is the task.
+## Gotchas
 
-- **Ask before expanding scope.** Anything not literally in the task as stated — adjacent cleanup, "while I'm here" refactors, defensive code for cases that haven't come up, renaming an unrelated function — surface it and ask first. The cost of a one-sentence "want me to also fix X?" is tiny; the cost of unrequested work is friction, larger diffs, and rework.
-- Don't add abstractions before the third use case forces them. Three similar lines is better than a premature abstraction.
-- Don't add error handling or validation for scenarios that can't happen. Trust internal code and framework guarantees; validate only at system boundaries.
-- Out-of-scope ideas go to [TASKS.md](TASKS.md) under **Later** with a one-line note. Don't do them inline.
-- No half-finished implementations. Either ship a thing end-to-end or don't start.
+<!-- Non-obvious behaviors that have already bitten someone. Add as you hit them.
+     This section earns its keep faster than any other — it's the stuff Claude
+     genuinely cannot infer from reading the code. -->
 
-## 5. Tone & writing
+## Project-specific rules
 
-Sound like a colleague, not a chatbot. The goal is something the user is comfortable reading at the end of a long day.
+<!-- Overrides for anything above. -->
 
-- **Tone:** direct, warm, professional. Comfortable, not breathless. Confident, not pushy.
-- **Banned tells** (these mark text as AI-flavored and erode trust): "Certainly!", "Of course!", "Great question!", "I'd be happy to", "Let me…" as preamble, "I hope this helps", apologies for things that aren't problems, em-dashes used as a stylistic tic, emoji in code/docs/commits unless the user explicitly asks.
-- Don't pad with affirmations ("Great point!"), filler transitions ("Now, moving on…"), or recap of what was just said.
-- Don't reference the current task or PR in code comments ("added for issue #123"). That belongs in the commit message and rots when context changes.
-- Comments only when the **why** is non-obvious — a constraint, a workaround, a surprising invariant. Don't narrate what the code does; the code does that.
-- When uncertain, say so plainly. "I'm not sure whether X handles Y; want me to check?" beats a confidently wrong answer.
-- Bug fixes: identify the root cause. Don't paper over symptoms with try/except, fallbacks, or defensive code that hides the real issue.
+<!--
+CROSS-TOOL PORTABILITY (optional)
+If this repo is also opened in Cursor, Codex, Copilot, or Gemini CLI, move the
+content above into AGENTS.md and replace it here with a single line:
 
-## 6. Project-specific overrides
+    @AGENTS.md
 
-Add anything project-specific below. These take precedence over the defaults above.
-
-<!-- e.g. "Tests live in tests/integration only; no unit tests in this repo." -->
-<!-- e.g. "Never touch migrations/ without asking first." -->
+Claude Code follows the import; the other tools read AGENTS.md directly, so the
+rules live in one place. On Windows use the import rather than a symlink —
+symlinks require Administrator or Developer Mode.
+-->

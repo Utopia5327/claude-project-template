@@ -6,6 +6,20 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). This pl
 
 ## [Unreleased]
 
+## [0.2.0] — 2026-06-05
+
+### Changed
+
+- Rewrote `CLAUDE.md.template` against Anthropic's official CLAUDE.md guidance. Cut from 74 to ~35 lines of loaded content by removing rules Claude already follows by default (Edit-over-Write, batching tool calls, avoiding premature abstraction, root-cause debugging) — per the "would removing this cause a mistake?" test. Bloated files dilute the rules that matter.
+
+### Added
+
+- **Commands section** — test, build, lint, and run placeholders. Anthropic lists "bash commands Claude can't guess" as the highest-value CLAUDE.md content, and the template previously had none.
+- **Environment and Gotchas sections** for project facts Claude cannot infer from code.
+- Human-facing guidance in HTML comments, which Claude Code strips before loading — so the notes cost zero context while still helping whoever fills the file in.
+- A single `IMPORTANT` marker on the doc-updating rule, the one most likely to be skipped. Emphasis only works when it's rare.
+- Optional `@AGENTS.md` cross-tool portability instructions, noting that Windows should use the import rather than a symlink.
+
 ## [0.1.2] — 2026-06-05
 
 ### Changed
