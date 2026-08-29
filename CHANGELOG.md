@@ -6,6 +6,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). This pl
 
 ## [Unreleased]
 
+## [0.1.2] — 2026-06-05
+
+### Changed
+
+- Rewrote `CONTRIBUTING.md.template` for teams committing via GitHub Desktop and opening PRs on github.com — dropped CLI examples, added GUI-specific field guidance (Summary vs Description, PR title vs description, pre-PR checklist).
+- Trimmed the git section of `CLAUDE.md.template` to reflect a human-driven git workflow: Claude drafts commit messages and PR bodies on request but does not run `git commit`, `git push`, or state-changing git commands. Full commit/PR conventions now live in CONTRIBUTING.md instead of being duplicated in both files.
+
 ## [0.1.1] — 2026-06-05
 
 ### Changed

@@ -30,12 +30,19 @@ Documentation rots silently. The fix is to update it as part of the work, not as
 
 ## 3. Git & quality gates
 
-- Run the project's test command before any commit. If no test suite exists yet, say so explicitly — don't claim something is "verified" when it isn't.
-- Never commit unless the user explicitly asks. Staging is fine; committing is a user decision.
-- Never use `--no-verify`, `--no-gpg-sign`, or any flag that skips hooks. If a hook fails, fix the underlying issue.
-- Commit messages: imperative mood, subject ≤72 chars, body explains **why** (the diff shows what).
-- One logical change per commit. If a fix turned into a refactor, split it.
-- Confirm before destructive git ops (`reset --hard`, force push, branch delete).
+Git is human-driven in this project. The team commits via GitHub Desktop and opens PRs on github.com. Commit and PR conventions live in [CONTRIBUTING.md](CONTRIBUTING.md).
+
+Claude can:
+- Run the project's test command before flagging a change as done (say so explicitly if no test suite exists yet).
+- Draft a commit summary + description on request (imperative mood, ≤72-char summary, description explains why).
+- Draft a PR title + description on request.
+
+Claude does not:
+- Run `git commit`, `git push`, `git branch`, or any state-changing git command.
+- Open, merge, or comment on PRs.
+- Modify `.git/` or bypass hooks.
+
+If a git operation is needed, tell the user what to click in GitHub Desktop or on github.com instead of running it.
 
 ## 4. Scope discipline
 

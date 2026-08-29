@@ -1,12 +1,12 @@
 # Contributing to {{PROJECT_NAME}}
 
-Thanks for the interest. This doc covers how to get changes in.
+Thanks for the interest. This doc covers how to get changes in. The team commits via **GitHub Desktop** and opens PRs on **github.com** — nothing here assumes command-line git.
 
 ## Before you start
 
-1. Read [SPEC.md](SPEC.md) to understand scope. Out-of-scope features won't be merged even if they work.
+1. Read [SPEC.md](SPEC.md) to understand scope. Out-of-scope work is a hard sell.
 2. Check [TASKS.md](TASKS.md) — there may already be a task for what you're thinking about.
-3. For non-trivial changes, open an issue first to discuss the approach.
+3. For non-trivial changes, say something in the team channel first so we're not stepping on each other.
 
 ## Setup
 
@@ -17,38 +17,71 @@ Thanks for the interest. This doc covers how to get changes in.
 ## Branching
 
 - `main` is always shippable.
-- Feature branches: `feat/<short-description>`
-- Fix branches: `fix/<short-description>`
-- Don't commit directly to `main`.
+- Feature branches: `feat/<short-description>` — e.g. `feat/csv-export`
+- Fix branches: `fix/<short-description>` — e.g. `fix/broken-tooltip`
+- In GitHub Desktop: **Current Branch → New Branch**. Don't commit directly to `main` for anything non-trivial.
 
-## Commits
+## Committing (GitHub Desktop)
 
-- Imperative mood: "Add X", not "Added X" or "Adds X".
-- Subject line ≤ 72 characters.
-- Body explains **why**, not what. The diff shows what.
-- One logical change per commit. If a fix turned into a refactor, split them.
+GitHub Desktop shows two fields at the bottom-left: **Summary** and **Description**. Here's what to put in each.
 
-Example:
+### Summary — the one-line *what*
 
+- Imperative mood: "Add X" — not "Added X", not "Adds X".
+- Under 72 characters. Longer summaries get truncated in some GitHub views.
+- No trailing period.
+
+### Description — the multi-line *why*
+
+- Explain *why* the change was made, not *what*. The diff shows what.
+- Reference the constraint, decision, or context that led here.
+- Skip for trivial one-liners; use for anything a teammate might need to understand six months from now.
+
+### Example
+
+**Summary:**
 ```
 Add retry logic to fetch helper
-
-Upstream API has been flaky during peak hours; three transient
-500s in the last week caused user-visible failures. Retry with
-exponential backoff up to 3 attempts before surfacing the error.
 ```
 
-## Pull requests
+**Description:**
+```
+Upstream API has been flaky during peak hours — three transient 500s
+in the last week caused user-visible failures. Retry with exponential
+backoff up to 3 attempts before surfacing the error.
+```
 
-Before opening a PR:
+### Other rules of thumb
+
+- One logical change per commit. If a fix turned into a refactor, split it into two commits (GitHub Desktop's file checkboxes let you stage subsets).
+- Don't mix unrelated reformats with real changes — it makes review painful.
+- If you're unsure whether to split, ship two commits. Small is safe.
+
+## Pull requests (github.com)
+
+Open a PR from GitHub Desktop's **Preview Pull Request** button, or on github.com directly. Fill in the title and description.
+
+### PR title
+
+Same rules as a commit summary. Imperative mood, under 72 chars.
+
+### PR description
+
+Answer three questions:
+
+1. **What changed?** — brief bullet list.
+2. **Why?** — the user-visible reason or the constraint that forced this.
+3. **What would break if reverted?** — helps the reviewer gauge impact.
+
+### Pre-PR checklist
+
+Tick these before hitting **Create pull request**:
 
 - [ ] Tests pass locally.
 - [ ] [CHANGELOG.md](CHANGELOG.md) Unreleased section updated.
-- [ ] [TASKS.md](TASKS.md) updated if this completes or moves a task.
+- [ ] [TASKS.md](TASKS.md) updated — moved the completed item to Done.
 - [ ] [DECISIONS.md](DECISIONS.md) updated if you made a non-obvious choice.
-- [ ] README/SPEC updated if behavior changed.
-
-PR description should answer: what changed, why, and what would break if this were reverted.
+- [ ] README / SPEC updated if user-visible behavior changed.
 
 ## Code style
 
@@ -57,4 +90,4 @@ PR description should answer: what changed, why, and what would break if this we
 
 ## Questions
 
-Open an issue or ping {{MAINTAINER}}.
+Ping the team channel or {{MAINTAINER}}.

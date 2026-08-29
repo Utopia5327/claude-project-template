@@ -1,6 +1,6 @@
 {
   "name": "claude-project-template",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Start every project the same clean way. Scaffolds a consistent documentation set (README, CLAUDE.md, SPEC, TASKS, ROADMAP, CHANGELOG, CONTRIBUTING, DECISIONS, .gitignore, LICENSE) and bakes opinionated operating rules into CLAUDE.md to keep Claude sessions tight, coherent, and token-efficient — /compact at boundaries, TASKS.md as durable state, scope-creep guardrails, no AI-flavored writing.",
   "author": {
     "name": "Manas Bhatia",
